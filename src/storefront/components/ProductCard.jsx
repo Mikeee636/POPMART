@@ -1,0 +1,84 @@
+import Icon from './Icon'
+import { Badge, Thumb, cx } from './ui'
+import { rp } from '../utils/format'
+import { useShop } from '../context/ShopContext'
+
+// Wishlist heart. float = on a card image, framed = bordered square (action bar), plain = bare icon.
+export function HeartButton({ id, kind = 'float' }) {
+  const { wish, toggleWish } = useShop()
+  const on = !!wish[id]
+  const base = {
+    float: 'absolute top-2 right-2 w-8 h-8 rounded-full bg-white shadow-sm',
+    framed: 'w-[52px] h-[52px] rounded-[10px] border border-line bg-white',
+    plain: 'w-8 h-8',
+  }
+  return (
+    <button
+      type="button"
+      aria-label={on ? 'Hapus dari wishlist' : 'Simpan ke wishlist'}
+      aria-pressed={on}
+      onClick={(e) => {
+        e.stopPropagation()
+        toggleWish(id)
+      }}
+      className={cx('inline-flex items-center justify-center shrink-0 active:scale-90 transition-transform', base[kind])}
+    >
+      <Icon name="heart" size={kind === 'plain' ? 18 : 20} color={on ? '#D2001E' : '#111'} fill={on ? '#D2001E' : 'none'} />
+    </button>
+  )
+}
+
+export default function ProductCard({ product, onOpen, className, directToCart = false }) {
+  const { cart, addToCart, nav } = useShop()
+  const cartKey = product.cart || product.id
+  const qty = cart[cartKey] || 0
+
+  return (
+    <div className={cx('flex flex-col gap-2.5 min-w-0 text-left', className)}>
+      <div role="link" tabIndex={0} onClick={onOpen} onKeyDown={(e) => e.key === 'Enter' && onOpen()} className="flex flex-col gap-2.5 cursor-pointer">
+        <div className="relative">
+          <Thumb product={product} className="aspect-square w-full rounded-xl" textClass="t-heading" />
+          {product.tag && <Badge kind="red" className="absolute top-2 left-2">{product.tag}</Badge>}
+          {product.cart && <HeartButton id={product.cart} kind="float" />}
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="t-label text-muted">{product.ship}</span>
+          <h3 className="t-strong line-clamp-2 min-h-10">{product.name}</h3>
+          <span className="t-price">{rp(product.price)}</span>
+        </div>
+      </div>
+      {product.cart ? (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            addToCart(cartKey)
+            if (directToCart) nav.go('cart')
+          }}
+          className={cx(
+            'h-9 w-full rounded-lg bg-black text-white inline-flex items-center justify-center active:opacity-80 hover:bg-neutral-800 transition-colors cursor-pointer border-none font-bold uppercase px-2',
+            directToCart
+              ? 'text-[9.5px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.04em] leading-none whitespace-nowrap'
+              : 't-label'
+          )}
+        >
+          {directToCart
+            ? 'TAMBAH KE KERANJANG'
+            : (qty > 0 ? `${qty} DI KERANJANG` : 'MASUKKAN KE KERANJANG')}
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={onOpen}
+          className="t-label h-9 w-full rounded-lg border border-line text-ink2 inline-flex items-center justify-center active:opacity-70 uppercase"
+        >
+          LIHAT DETAIL
+        </button>
+      )}
+    </div>
+  )
+}
+
+export function ProductGrid({ children, className }) {
+  return <div className={cx('grid grid-cols-2 lg:grid-cols-4 gap-x-4 lg:gap-x-6 gap-y-6 lg:gap-y-8', className)}>{children}</div>
+}
