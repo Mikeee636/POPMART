@@ -114,11 +114,11 @@ export const OrderManagement = () => {
               className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-white"
             >
               <option value="all">Semua Metode Pembayaran</option>
+              <option value="kartu kredit">Kartu Kredit / Debit</option>
               <option value="bca">BCA Virtual Account</option>
-              <option value="mandiri">Mandiri Virtual Account</option>
-              <option value="qris">QRIS (Gopay/OVO)</option>
-              <option value="gopay">GoPay</option>
-              <option value="shopeepay">ShopeePay</option>
+              <option value="qris">GoPay / QRIS</option>
+              <option value="paypal">PayPal</option>
+              <option value="apple pay">Apple Pay</option>
             </select>
           </div>
         </div>

@@ -17,6 +17,7 @@ import {
 import { formatIDR } from '../utils/formatters';
 import { UserModal } from '../components/modals/UserModal';
 import { UserDetailModal } from '../components/modals/UserDetailModal';
+import { ConfirmModal } from '../components/modals/ConfirmModal';
 
 export const UserManagement = () => {
   const { users, deleteUser, toggleUserStatus } = useStore();
@@ -30,6 +31,7 @@ export const UserManagement = () => {
   const [selectedUserForEdit, setSelectedUserForEdit] = useState(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [selectedUserForDetail, setSelectedUserForDetail] = useState(null);
+  const [deleteUserTarget, setDeleteUserTarget] = useState(null);
 
   // Filtered Users
   const filteredUsers = useMemo(() => {
@@ -61,9 +63,7 @@ export const UserManagement = () => {
   };
 
   const handleDelete = (user) => {
-    if (window.confirm(`Yakin ingin menghapus akun pengguna "${user.name}"?`)) {
-      deleteUser(user.id);
-    }
+    setDeleteUserTarget(user);
   };
 
   const roleBadges = {
@@ -285,6 +285,14 @@ export const UserManagement = () => {
         isOpen={isDetailModalOpen}
         onClose={() => setIsDetailModalOpen(false)}
         user={selectedUserForDetail}
+      />
+
+      <ConfirmModal
+        isOpen={!!deleteUserTarget}
+        onClose={() => setDeleteUserTarget(null)}
+        onConfirm={() => deleteUserTarget && deleteUser(deleteUserTarget.id)}
+        title="Hapus Akun Pengguna"
+        message={deleteUserTarget ? `Yakin ingin menghapus akun pengguna "${deleteUserTarget.name}"?` : ''}
       />
     </div>
   );

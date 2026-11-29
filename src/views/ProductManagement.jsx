@@ -11,7 +11,6 @@ import {
   Edit3,
   Trash2,
   Layers,
-  Download,
   AlertCircle,
   Sparkles,
   ArrowUpDown
@@ -19,6 +18,7 @@ import {
 import { formatIDR } from '../utils/formatters';
 import { ProductModal } from '../components/modals/ProductModal';
 import { StockModal } from '../components/modals/StockModal';
+import { ConfirmModal } from '../components/modals/ConfirmModal';
 
 export const ProductManagement = () => {
   const { products, ips, deleteProduct, updateStock, showToast } = useStore();
@@ -34,6 +34,7 @@ export const ProductManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalProductData, setModalProductData] = useState(null);
   const [quickStockProduct, setQuickStockProduct] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   // Filtered and Sorted Products
   const filteredProducts = useMemo(() => {
@@ -80,33 +81,7 @@ export const ProductManagement = () => {
   };
 
   const handleDelete = (product) => {
-    if (window.confirm(`Yakin ingin menghapus produk "${product.name}"?`)) {
-      deleteProduct(product.id);
-    }
-  };
-
-  const handleExportCSV = () => {
-    const headers = ['ID', 'SKU', 'Nama Produk', 'Kategori IP', 'Harga', 'Stok', 'Terjual', 'Status'];
-    const rows = filteredProducts.map((p) => [
-      p.id,
-      p.sku,
-      `"${p.name.replace(/"/g, '""')}"`,
-      `"${p.ipName}"`,
-      p.price,
-      p.stock,
-      p.sold || 0,
-      p.status
-    ]);
-
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-    const encoded = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encoded);
-    link.setAttribute('download', `popmart_katalog_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    showToast('Katalog produk berhasil diekspor ke CSV!');
+    setDeleteTarget(product);
   };
 
   return (
@@ -129,15 +104,8 @@ export const ProductManagement = () => {
 
         <div className="flex items-center gap-2.5">
           <button
-            onClick={handleExportCSV}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition shadow-sm"
-          >
-            <Download className="w-4 h-4 text-zinc-500" />
-            <span>Ekspor CSV</span>
-          </button>
-          <button
             onClick={handleOpenAddModal}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-zinc-900 hover:bg-black dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-sm transition"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-zinc-900 hover:bg-black dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-sm transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Produk Baru</span>
@@ -445,6 +413,19 @@ export const ProductManagement = () => {
         onClose={() => setQuickStockProduct(null)}
         product={quickStockProduct}
         mode="set"
+      />
+
+      {/* Custom Delete Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => deleteTarget && deleteProduct(deleteTarget.id)}
+        title="Hapus Produk"
+        message={
+          deleteTarget
+            ? `Yakin ingin menghapus produk "${deleteTarget.name}"? Data yang dihapus tidak dapat dikembalikan.`
+            : ''
+        }
       />
     </div>
   );

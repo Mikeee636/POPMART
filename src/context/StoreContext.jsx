@@ -85,6 +85,28 @@ if (typeof window !== 'undefined') {
         if (changed) localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(updated));
       }
     }
+    // Sinkronkan metode pembayaran pesanan lama agar sesuai dengan halaman checkout customer
+    const rawOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+    if (rawOrders) {
+      const parsedOrders = JSON.parse(rawOrders);
+      if (Array.isArray(parsedOrders)) {
+        const payMap = {
+          'QRIS Gopay/OVO': 'GoPay / QRIS',
+          'GoPay': 'GoPay / QRIS',
+          'Mandiri Virtual Account': 'Kartu Kredit / Debit',
+          'ShopeePay': 'PayPal',
+        };
+        let ordersChanged = false;
+        const updatedOrders = parsedOrders.map((o) => {
+          if (o?.paymentMethod && payMap[o.paymentMethod]) {
+            ordersChanged = true;
+            return { ...o, paymentMethod: payMap[o.paymentMethod] };
+          }
+          return o;
+        });
+        if (ordersChanged) localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updatedOrders));
+      }
+    }
   } catch (err) {
     console.error('LocalStorage sync error:', err);
   }

@@ -7,6 +7,7 @@ import {
   Trash2
 } from 'lucide-react';
 import { IpModal } from '../components/modals/IpModal';
+import { ConfirmModal } from '../components/modals/ConfirmModal';
 
 export const MasterDataManagement = () => {
   const { ips, deleteIP, products } = useStore();
@@ -14,6 +15,7 @@ export const MasterDataManagement = () => {
   // Modals state
   const [isIpModalOpen, setIsIpModalOpen] = useState(false);
   const [selectedIpForEdit, setSelectedIpForEdit] = useState(null);
+  const [deleteIpTarget, setDeleteIpTarget] = useState(null);
 
   const handleOpenAddIp = () => {
     setSelectedIpForEdit(null);
@@ -26,9 +28,7 @@ export const MasterDataManagement = () => {
   };
 
   const handleDeleteIp = (ip) => {
-    if (window.confirm(`Yakin ingin menghapus Kategori IP "${ip.name}"?`)) {
-      deleteIP(ip.id);
-    }
+    setDeleteIpTarget(ip);
   };
 
   return (
@@ -139,6 +139,14 @@ export const MasterDataManagement = () => {
         isOpen={isIpModalOpen}
         onClose={() => setIsIpModalOpen(false)}
         initialData={selectedIpForEdit}
+      />
+
+      <ConfirmModal
+        isOpen={!!deleteIpTarget}
+        onClose={() => setDeleteIpTarget(null)}
+        onConfirm={() => deleteIpTarget && deleteIP(deleteIpTarget.id)}
+        title="Hapus Kategori IP"
+        message={deleteIpTarget ? `Yakin ingin menghapus Kategori IP "${deleteIpTarget.name}"?` : ''}
       />
     </div>
   );
