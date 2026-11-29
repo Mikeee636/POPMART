@@ -54,17 +54,17 @@ export const AuthPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  // Login Form State (pre-filled with official admin credentials)
+  // Login Form State (default ke akun Customer)
   const [loginForm, setLoginForm] = useState({
-    email: 'admin@popmart.com',
-    password: 'admin123'
+    email: 'customer@gmail.com',
+    password: 'customer123'
   });
 
   // Register Form State
   const [registerForm, setRegisterForm] = useState({
     name: '',
     email: '',
-    role: 'Admin',
+    role: 'Customer',
     password: '',
     confirmPassword: ''
   });
@@ -212,17 +212,6 @@ export const AuthPage = () => {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setLoginForm({ email: 'admin@popmart.com', password: 'admin123' })}
-                  className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition border cursor-pointer ${
-                    loginForm.email === 'admin@popmart.com'
-                      ? 'bg-zinc-900 text-white border-zinc-900 shadow-sm'
-                      : 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200'
-                  }`}
-                >
-                  Admin
-                </button>
-                <button
-                  type="button"
                   onClick={() => setLoginForm({ email: 'customer@gmail.com', password: 'customer123' })}
                   className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition border cursor-pointer ${
                     loginForm.email === 'customer@gmail.com'
@@ -231,6 +220,17 @@ export const AuthPage = () => {
                   }`}
                 >
                   Customer
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLoginForm({ email: 'admin@popmart.com', password: 'admin123' })}
+                  className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition border cursor-pointer ${
+                    loginForm.email === 'admin@popmart.com'
+                      ? 'bg-zinc-900 text-white border-zinc-900 shadow-sm'
+                      : 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200'
+                  }`}
+                >
+                  Admin
                 </button>
               </div>
 
@@ -473,17 +473,6 @@ export const AuthPage = () => {
                   <div className="flex items-center gap-2 pb-1">
                     <button
                       type="button"
-                      onClick={() => setLoginForm({ email: 'admin@popmart.com', password: 'admin123' })}
-                      className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition border cursor-pointer ${
-                        loginForm.email === 'admin@popmart.com'
-                          ? 'bg-zinc-900 text-white border-zinc-900 shadow-sm'
-                          : 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200'
-                      }`}
-                    >
-                      Admin
-                    </button>
-                    <button
-                      type="button"
                       onClick={() => setLoginForm({ email: 'customer@gmail.com', password: 'customer123' })}
                       className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition border cursor-pointer ${
                         loginForm.email === 'customer@gmail.com'
@@ -492,6 +481,17 @@ export const AuthPage = () => {
                       }`}
                     >
                       Customer
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLoginForm({ email: 'admin@popmart.com', password: 'admin123' })}
+                      className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition border cursor-pointer ${
+                        loginForm.email === 'admin@popmart.com'
+                          ? 'bg-zinc-900 text-white border-zinc-900 shadow-sm'
+                          : 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200'
+                      }`}
+                    >
+                      Admin
                     </button>
                   </div>
 
